@@ -14,6 +14,11 @@ public class ContaPoupanca extends Conta{
     }
 
     public void aplicarRendimento(BigDecimal percentual){
+
+        if(percentual.compareTo(BigDecimal.ZERO) <= 0){
+            throw new IllegalArgumentException("Percentual de rendimento inválido");
+        }
+
         BigDecimal rendimento = consultarSaldo().multiply(percentual);
         this.depositar(rendimento);
     }

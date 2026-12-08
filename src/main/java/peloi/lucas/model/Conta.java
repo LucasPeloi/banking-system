@@ -9,7 +9,7 @@ public abstract class Conta {
     private Cliente cliente;
 
     public Conta(Cliente cliente) {
-        this.saldo = new BigDecimal(0.00);
+        this.saldo = BigDecimal.ZERO;
         this.cliente = cliente;
     }
 
@@ -33,10 +33,6 @@ public abstract class Conta {
         return saldo;
     }
 
-    public void setSaldo(BigDecimal saldo) {
-        this.saldo = saldo;
-    }
-
     public Cliente getCliente() {
         return cliente;
     }
@@ -46,7 +42,7 @@ public abstract class Conta {
     }
 
     public void depositar(BigDecimal valor) {
-        if (valor.compareTo(BigDecimal.ZERO) < 0) {
+        if (valor.compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("O valor deve ser maior que zero");
         }
         this.saldo = this.saldo.add(valor);
@@ -79,7 +75,7 @@ public abstract class Conta {
     }
 
     protected void debitar(BigDecimal valor) {
-        if (valor.compareTo(BigDecimal.ZERO) < 0) {
+        if (valor.compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("O valor deve ser maior que zero");
         }
         if (valor.compareTo(this.saldo) > 0) {
