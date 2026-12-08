@@ -8,26 +8,27 @@ import peloi.lucas.model.ContaPoupanca;
 import java.math.BigDecimal;
 
 public class Main {
-    static void main() {
-        Cliente cliente1 = null;
-        Cliente cliente2 = null;
-        Conta conta1 = null;
-        Conta conta2 = null;
+    public static void main(String[] args) {
+        Cliente cliente1;
+        Cliente cliente2;
+        Conta conta1;
+        Conta conta2;
         try {
             cliente1 = new Cliente(1,"Lucas Peloi", "11111111111", "44999999991");
             cliente2 = new Cliente(2,"Kamilly", "11111111112", "44999999992");
-        }catch(Exception e){
-            System.out.printf("Erro ao criar cliente: %s\n",e.getMessage());
-        }
+
 
         conta1 = new ContaCorrente(cliente1);
         conta2 = new ContaPoupanca(cliente2);
 
-        conta1.depositar(BigDecimal.valueOf(2000.00));
-        conta1.sacar(BigDecimal.valueOf(350.00));
-        conta1.transferir(conta2, BigDecimal.valueOf(500.00));
+        conta1.depositar(new BigDecimal("2000.00"));
+        conta1.sacar(new BigDecimal("350.00"));
+        conta1.transferir(conta2, new BigDecimal("500.00"));
 
         conta1.imprimirExtrato();
         conta2.imprimirExtrato();
+        }catch(Exception e){
+            System.out.printf("Erro ao executar sistema: %s%n", e.getMessage());
+        }
     }
 }
