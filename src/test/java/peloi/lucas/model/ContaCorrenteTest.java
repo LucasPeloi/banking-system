@@ -2,6 +2,7 @@ package peloi.lucas.model;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import peloi.lucas.exception.SaldoInsuficienteException;
 
 import java.math.BigDecimal;
 
@@ -49,7 +50,7 @@ public class ContaCorrenteTest {
 
 
         assertThrows(
-                IllegalArgumentException.class, () -> conta.sacar(new BigDecimal("600"))
+                SaldoInsuficienteException.class, () -> conta.sacar(new BigDecimal("600"))
         );
     }
 }
