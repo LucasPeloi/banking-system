@@ -1,5 +1,9 @@
 package peloi.lucas.model;
 
+import peloi.lucas.exception.ContaDestinoInvalidaException;
+import peloi.lucas.exception.SaldoInsuficienteException;
+import peloi.lucas.exception.ValorInvalidoException;
+
 import java.math.BigDecimal;
 
 public abstract class Conta {
@@ -17,16 +21,8 @@ public abstract class Conta {
         return numero;
     }
 
-    public void setNumero(int numero) {
-        this.numero = numero;
-    }
-
     public String getAgencia() {
         return agencia;
-    }
-
-    public void setAgencia(String agencia) {
-        this.agencia = agencia;
     }
 
     public BigDecimal consultarSaldo() {
@@ -43,7 +39,7 @@ public abstract class Conta {
 
     public void depositar(BigDecimal valor) {
         if (valor.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new IllegalArgumentException("O valor deve ser maior que zero");
+            throw new ValorInvalidoException();
         }
         this.saldo = this.saldo.add(valor);
 
@@ -55,7 +51,7 @@ public abstract class Conta {
 
     public void transferir(Conta destino, BigDecimal valor) {
         if (destino == null || destino == this) {
-            throw new IllegalArgumentException("Conta de destino inválida");
+            throw new ContaDestinoInvalidaException();
         }
         this.debitar(valor);
         destino.depositar(valor);
@@ -79,7 +75,7 @@ public abstract class Conta {
             throw new IllegalArgumentException("O valor deve ser maior que zero");
         }
         if (valor.compareTo(this.saldo) > 0) {
-            throw new IllegalArgumentException("Saldo insuficiente");
+            throw new SaldoInsuficienteException();
         }
         this.saldo = this.saldo.subtract(valor);
     }

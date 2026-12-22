@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import peloi.lucas.exception.ContaDestinoInvalidaException;
 import peloi.lucas.exception.SaldoInsuficienteException;
 import peloi.lucas.exception.ValorInvalidoException;
+import peloi.lucas.service.ContaService;
 
 import java.math.BigDecimal;
 
@@ -18,10 +19,9 @@ public class ContaTest {
     @BeforeEach
     void prepararConta(){
         Cliente cliente01 = new Cliente(1,"Lucas","11111111111", "44999999999");
-        conta01 = new ContaPoupanca(cliente01);
+        conta01 = ContaService.criarContaPoupanca(cliente01);
         Cliente cliente02 = new Cliente(1,"Peloi","22222222222", "44988888888");
-        conta02 = new ContaPoupanca(cliente02);
-
+        conta02 = ContaService.criarContaPoupanca(cliente02);
     }
 
     @Test

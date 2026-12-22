@@ -2,6 +2,7 @@ package peloi.lucas.model;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import peloi.lucas.service.ContaService;
 
 import java.math.BigDecimal;
 
@@ -14,7 +15,7 @@ public class ContaPoupancaTest {
     @BeforeEach
     void prepararConta(){
         Cliente cliente = new Cliente(1,"Lucas","11111111111", "44999999999");
-        conta = new ContaPoupanca(cliente);
+        conta = ContaService.criarContaPoupanca(cliente);
     }
 
     @Test

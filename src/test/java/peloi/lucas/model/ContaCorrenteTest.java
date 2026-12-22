@@ -3,6 +3,7 @@ package peloi.lucas.model;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import peloi.lucas.exception.SaldoInsuficienteException;
+import peloi.lucas.service.ContaService;
 
 import java.math.BigDecimal;
 
@@ -22,7 +23,7 @@ public class ContaCorrenteTest {
                 "44999999999"
         );
 
-        conta = new ContaCorrente(cliente);
+        conta = ContaService.criarContaCorrente(cliente);
     }
 
     @Test

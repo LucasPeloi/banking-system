@@ -4,6 +4,7 @@ import peloi.lucas.model.Cliente;
 import peloi.lucas.model.Conta;
 import peloi.lucas.model.ContaCorrente;
 import peloi.lucas.model.ContaPoupanca;
+import peloi.lucas.service.ContaService;
 
 import java.math.BigDecimal;
 
@@ -18,8 +19,8 @@ public class Main {
             cliente2 = new Cliente(2,"Kamilly", "11111111112", "44999999992");
 
 
-        conta1 = new ContaCorrente(cliente1);
-        conta2 = new ContaPoupanca(cliente2);
+        conta1 = ContaService.criarContaCorrente(cliente1);
+        conta2 = ContaService.criarContaPoupanca(cliente2);
 
         conta1.depositar(new BigDecimal("2000.00"));
         conta1.sacar(new BigDecimal("350.00"));
