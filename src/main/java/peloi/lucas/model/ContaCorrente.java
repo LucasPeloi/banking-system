@@ -6,8 +6,8 @@ public class ContaCorrente extends Conta{
 
     private static final BigDecimal TARIFA = BigDecimal.valueOf(5.00);
 
-    public ContaCorrente(Cliente cliente) {
-        super(cliente);
+    public ContaCorrente(int numero, Cliente cliente) {
+        super(numero, cliente);
     }
 
     @Override
@@ -19,4 +19,5 @@ public class ContaCorrente extends Conta{
     public void sacar(BigDecimal valor) {
         super.sacar(valor.add(TARIFA));
     }
+
 }

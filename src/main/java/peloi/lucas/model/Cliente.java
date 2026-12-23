@@ -1,7 +1,5 @@
 package peloi.lucas.model;
 
-import java.math.BigDecimal;
-
 public class Cliente {
     private final long id;
     private  String nome;

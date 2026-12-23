@@ -4,8 +4,8 @@ import java.math.BigDecimal;
 
 public class ContaPoupanca extends Conta{
 
-    public ContaPoupanca(Cliente cliente) {
-        super(cliente);
+    public ContaPoupanca(int numero, Cliente cliente) {
+        super(numero, cliente);
     }
 
     @Override
@@ -22,4 +22,5 @@ public class ContaPoupanca extends Conta{
         BigDecimal rendimento = consultarSaldo().multiply(percentual);
         this.depositar(rendimento);
     }
+
 }

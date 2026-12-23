@@ -5,16 +5,22 @@ import peloi.lucas.exception.SaldoInsuficienteException;
 import peloi.lucas.exception.ValorInvalidoException;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 public abstract class Conta {
-    private int numero;
+    private final int numero;
     private String agencia;
     private BigDecimal saldo;
     private Cliente cliente;
+    private List<Movimentacao> historico;
 
-    public Conta(Cliente cliente) {
+    public Conta(int numero, Cliente cliente) {
+        this.numero = numero;
         this.saldo = BigDecimal.ZERO;
         this.cliente = cliente;
+        historico = new ArrayList<>();
     }
 
     public int getNumero() {
@@ -23,6 +29,10 @@ public abstract class Conta {
 
     public String getAgencia() {
         return agencia;
+    }
+
+    public List<Movimentacao> getHistorico() {
+        return List.copyOf(historico);
     }
 
     public BigDecimal consultarSaldo() {
@@ -42,11 +52,19 @@ public abstract class Conta {
             throw new ValorInvalidoException();
         }
         this.saldo = this.saldo.add(valor);
-
+        historico.add(new Movimentacao(TipoMovimentacao.DEPOSITO, valor, LocalDateTime.now()));
+    }
+    public void depositar(BigDecimal valor, Conta origem) {
+        if (valor.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new ValorInvalidoException();
+        }
+        this.saldo = this.saldo.add(valor);
+        historico.add(new Movimentacao(TipoMovimentacao.TRANSFERENCIA, valor, LocalDateTime.now(), origem, this));
     }
 
     public void sacar(BigDecimal valor) {
         this.debitar(valor);
+        historico.add(new Movimentacao(TipoMovimentacao.SAQUE, valor, LocalDateTime.now()));
     }
 
     public void transferir(Conta destino, BigDecimal valor) {
@@ -54,7 +72,8 @@ public abstract class Conta {
             throw new ContaDestinoInvalidaException();
         }
         this.debitar(valor);
-        destino.depositar(valor);
+        destino.depositar(valor, this);
+        historico.add(new Movimentacao(TipoMovimentacao.TRANSFERENCIA, valor, LocalDateTime.now(), this, destino));
     }
 
     public void imprimirExtrato() {
