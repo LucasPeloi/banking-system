@@ -2,9 +2,7 @@ package peloi.lucas.model;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import peloi.lucas.exception.ContaDestinoInvalidaException;
-import peloi.lucas.exception.SaldoInsuficienteException;
-import peloi.lucas.exception.ValorInvalidoException;
+import peloi.lucas.exception.*;
 import peloi.lucas.service.ContaService;
 
 import java.math.BigDecimal;
@@ -13,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class ContaTest {
-    private Conta conta01;
+    private ContaPoupanca conta01;
     private Conta conta02;
 
     @BeforeEach
@@ -83,6 +81,61 @@ public class ContaTest {
         assertEquals(
                 new BigDecimal("250.50"),
                 conta02.consultarSaldo()
+        );
+    }
+
+    @Test
+    void devePermitirEncerrarContaSaldoZerado(){
+        conta01.encerrar();
+        assertEquals(
+                StatusConta.ENCERRADA,
+                conta01.getStatus()
+        );
+    }
+
+    @Test
+    void NaoDeveEncerrarContaComSaldo(){
+        conta01.depositar(new BigDecimal("1000"));
+
+        assertThrows(
+                ContaEncerramentoComSaldoException.class,
+                () -> conta01.encerrar()
+        );
+    }
+
+    @Test
+    void NaoDevePermitirRealizarDepositoContaEncerrada(){
+        conta01.encerrar();
+        assertThrows(
+                ContaEncerradaOperacaoIndisponivelException.class,
+                () -> conta01.depositar(new BigDecimal("1000"))
+        );
+    }
+
+    @Test
+    void NaoDevePermitirRealizarSaqueContaEncerrada(){
+        conta01.encerrar();
+        assertThrows(
+                ContaEncerradaOperacaoIndisponivelException.class,
+                () -> conta01.sacar(new BigDecimal("1000"))
+        );
+    }
+
+    @Test
+    void NaoDevePermitirRealizarTransferenciaContaEncerrada(){
+        conta01.encerrar();
+        assertThrows(
+                ContaEncerradaOperacaoIndisponivelException.class,
+                () -> conta01.transferir(conta02, new BigDecimal("1000"))
+        );
+    }
+
+    @Test
+    void NaoDevePermitirRealizarAplicarRendimentoContaEncerrada(){
+        conta01.encerrar();
+        assertThrows(
+                ContaEncerradaOperacaoIndisponivelException.class,
+                () -> conta01.aplicarRendimento(new BigDecimal("1000"))
         );
     }
 
