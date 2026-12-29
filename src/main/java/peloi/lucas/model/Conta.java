@@ -23,28 +23,39 @@ public abstract class Conta {
         this.status = StatusConta.ATIVA;
     }
 
-    public int getNumero() {
-        return numero;
+    public void encerrar() {
+        if (this.saldo.compareTo(BigDecimal.ZERO) != 0)
+            throw new ContaEncerramentoComSaldoException();
+        this.status = StatusConta.ENCERRADA;
     }
 
-    public String getAgencia() {
-        return agencia;
+    private void validarContaAtiva(TipoMovimentacao tipo) {
+        if (status != StatusConta.ATIVA) {
+            throw new ContaEncerradaOperacaoIndisponivelException(tipo);
+        }
     }
 
-    public List<Movimentacao> getHistorico() {
-        return List.copyOf(historico);
+    public void imprimirExtrato() {
+        System.out.println("\n=============================");
+        System.out.println("Peloi Bank");
+        System.out.println("=============================");
+        System.out.printf("Cliente:     %s%n", this.cliente.getNome());
+        System.out.printf("Agência:     %s%n", this.agencia);
+        System.out.printf("Conta:       %s%n", this.numero);
+        System.out.printf("Tipo:       %s%n", this.getTipoConta());
+        System.out.printf("Saldo Atual: R$ %.2f%n", this.saldo);
+        System.out.println("=============================\n");
+
     }
 
-    public BigDecimal consultarSaldo() {
-        return saldo;
-    }
-
-    public Cliente getCliente() {
-        return cliente;
-    }
-
-    public void setCliente(Cliente cliente) {
-        this.cliente = cliente;
+    protected void debitar(BigDecimal valor) {
+        if (valor.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("O valor deve ser maior que zero");
+        }
+        if (valor.compareTo(this.saldo) > 0) {
+            throw new SaldoInsuficienteException();
+        }
+        this.saldo = this.saldo.subtract(valor);
     }
 
     public void depositar(BigDecimal valor) {
@@ -83,27 +94,24 @@ public abstract class Conta {
         historico.add(new Movimentacao(TipoMovimentacao.TRANSFERENCIA, valor, LocalDateTime.now(), this, destino));
     }
 
-    public void imprimirExtrato() {
-        System.out.println("\n=============================");
-        System.out.println("Peloi Bank");
-        System.out.println("=============================");
-        System.out.printf("Cliente:     %s%n", this.cliente.getNome());
-        System.out.printf("Agência:     %s%n", this.agencia);
-        System.out.printf("Conta:       %s%n", this.numero);
-        System.out.printf("Tipo:       %s%n", this.getTipoConta());
-        System.out.printf("Saldo Atual: R$ %.2f%n", this.saldo);
-        System.out.println("=============================\n");
-
+    public int getNumero() {
+        return numero;
     }
 
-    protected void debitar(BigDecimal valor) {
-        if (valor.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new IllegalArgumentException("O valor deve ser maior que zero");
-        }
-        if (valor.compareTo(this.saldo) > 0) {
-            throw new SaldoInsuficienteException();
-        }
-        this.saldo = this.saldo.subtract(valor);
+    public String getAgencia() {
+        return agencia;
+    }
+
+    public List<Movimentacao> getHistorico() {
+        return List.copyOf(historico);
+    }
+
+    public BigDecimal consultarSaldo() {
+        return saldo;
+    }
+
+    public Cliente getCliente() {
+        return cliente;
     }
 
     public abstract String getTipoConta();
@@ -116,15 +124,4 @@ public abstract class Conta {
         return status;
     }
 
-    public void encerrar() {
-        if (this.saldo.compareTo(BigDecimal.ZERO) != 0)
-            throw new ContaEncerramentoComSaldoException();
-        this.status = StatusConta.ENCERRADA;
-    }
-
-    private void validarContaAtiva(TipoMovimentacao tipo) {
-        if (status != StatusConta.ATIVA) {
-            throw new ContaEncerradaOperacaoIndisponivelException(tipo);
-        }
-    }
 }
